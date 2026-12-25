@@ -31,7 +31,7 @@
     foot: "Graphic Designer — © 2026. All brands. All vision.", top: "Back to top ↑", lett: "Arabic lettering by Majid Sanad"
   };
   // image ids: "p13" = cropped artboard, "k115" = original Links file
-  const IV = "?i=5"; // bump to force browsers to re-download images
+  const IV = "?i=6"; // bump to force browsers to re-download images
   const img = (id, size = "s") => (size === "s" ? `img/w/s/${id}.webp` : size === "m" ? `img/w/m/${id}.webp` : `img/w/${id}.webp`) + IV;
   // responsive sources: the browser picks 1000 / 2000 / 4000px for the screen
   const srcset = id => `img/w/s/${id}.webp${IV} 1000w, img/w/m/${id}.webp${IV} 2000w, img/w/${id}.webp${IV} 4000w`;
