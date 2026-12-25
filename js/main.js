@@ -31,7 +31,7 @@
     foot: "Graphic Designer — © 2026. All brands. All vision.", top: "Back to top ↑", lett: "Arabic lettering by Majid Sanad"
   };
   // image ids: "p13" = cropped artboard, "k115" = original Links file
-  const IV = "?i=4"; // bump to force browsers to re-download images
+  const IV = "?i=5"; // bump to force browsers to re-download images
   const img = (id, size = "s") => (size === "s" ? `img/w/s/${id}.webp` : size === "m" ? `img/w/m/${id}.webp` : `img/w/${id}.webp`) + IV;
   // responsive sources: the browser picks 1000 / 2000 / 4000px for the screen
   const srcset = id => `img/w/s/${id}.webp${IV} 1000w, img/w/m/${id}.webp${IV} 2000w, img/w/${id}.webp${IV} 4000w`;
@@ -628,7 +628,10 @@
     lines.push(cur);
 
     const fig = (id, sz = "100vw") => `<figure>${pic(id, sz, p.title + " — " + p.sub, 'loading="lazy"')}</figure>`;
-    const gallery = p.gallery.map(item => Array.isArray(item)
+    const gallery = p.gallery.map(item => item.h
+      // a text divider between groups of images
+      ? `<header class="g-head"><h2>${item.h}</h2><p>${item.t}</p></header>`
+      : Array.isArray(item)
       ? `<div class="g-row" style="--n:${item.length}">${item.map(id => fig(id, p.stack ? "(max-width: 600px) 100vw, 50vw" : `${Math.round(100 / item.length)}vw`)).join("")}</div>`
       : p.mob && p.mob[item]
         // phones: a combined image is replaced by its single posters, one per row
@@ -655,7 +658,7 @@
         <h2><span class="line"><span>${T.about[0]}</span></span><span class="line"><span>${T.about[1]}</span></span></h2>
         <div class="p-about__grid">${p.about.map(a => `<article class="reveal"><h3>${a[0]}</h3><p>${a[1]}</p></article>`).join("")}</div>
       </section>
-      <section class="p-gallery${p.stack ? " p-gallery--stack" : ""}">${gallery}</section>
+      <section class="p-gallery${p.stack ? " p-gallery--stack" : ""}${p.airy ? " p-gallery--airy" : ""}">${gallery}</section>
       <section class="p-cta">
         <p>${T.similar}</p>
         <a class="contact__cta magnetic" href="${D.whatsapp}" target="_blank" rel="noopener" data-cursor="${T.hi}"><span>${T.talk}</span><i><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18L18 6M8 6h10v10" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></i></a>

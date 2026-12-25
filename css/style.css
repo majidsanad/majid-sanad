@@ -800,3 +800,13 @@ html[lang="ar"] .hchap .flex-word { white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) {
   .marquee { animation-duration: 45s !important; animation-iteration-count: infinite !important; }
 }
+
+/* project gallery with more air: wide gaps between rows and side margins, for campaigns with many similar posters */
+.p-gallery--airy { gap: clamp(28px, 6vw, 96px); padding: clamp(28px, 6vw, 96px) clamp(10px, 6vw, 96px); }
+.p-gallery--airy .g-row { gap: clamp(28px, 2.4vw, 40px); }
+/* text divider that opens each group of images in a gallery */
+.g-head { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; gap: 14px clamp(28px, 2.4vw, 40px); color: var(--paper); }
+.g-head:not(:first-child) { margin-top: clamp(36px, 5vw, 80px); }
+.g-head h2 { font-family: var(--display); text-transform: uppercase; font-variation-settings: "wdth" 66, "wght" 800; font-size: clamp(40px, 5vw, 80px); line-height: .9; }
+.g-head p { max-width: 46ch; font-size: 16px; line-height: 1.5; opacity: .75; }
+@media (max-width: 600px) { .g-head { grid-template-columns: 1fr; } .g-head p { font-size: 15px; } }
