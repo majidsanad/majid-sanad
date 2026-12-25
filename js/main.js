@@ -31,7 +31,7 @@
     foot: "Graphic Designer — © 2026. All brands. All vision.", top: "Back to top ↑", lett: "Arabic lettering by Majid Sanad"
   };
   // image ids: "p13" = cropped artboard, "k115" = original Links file
-  const IV = "?i=3"; // bump to force browsers to re-download images
+  const IV = "?i=4"; // bump to force browsers to re-download images
   const img = (id, size = "s") => (size === "s" ? `img/w/s/${id}.webp` : size === "m" ? `img/w/m/${id}.webp` : `img/w/${id}.webp`) + IV;
   // responsive sources: the browser picks 1000 / 2000 / 4000px for the screen
   const srcset = id => `img/w/s/${id}.webp${IV} 1000w, img/w/m/${id}.webp${IV} 2000w, img/w/${id}.webp${IV} 4000w`;
@@ -650,7 +650,7 @@
         <div><span>${T.discipline}</span>${p.cat} — ${p.sub}</div>
         <div><span>${T.designer}</span>${T.me}</div>
       </div>
-      <figure class="p-cover">${pic(p.cover, "100vw", p.title + " — " + p.sub, 'fetchpriority="high"')}</figure>
+      <figure class="p-cover${p.still ? " p-cover--still" : ""}">${pic(p.cover, "100vw", p.title + " — " + p.sub, 'fetchpriority="high"')}</figure>
       <section class="p-about">
         <h2><span class="line"><span>${T.about[0]}</span></span><span class="line"><span>${T.about[1]}</span></span></h2>
         <div class="p-about__grid">${p.about.map(a => `<article class="reveal"><h3>${a[0]}</h3><p>${a[1]}</p></article>`).join("")}</div>

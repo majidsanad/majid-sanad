@@ -304,6 +304,7 @@ h1, h2, h3, p, figure { margin: 0; }
 .p-meta div { font-size: 14px; font-weight: 500; }
 .p-cover { overflow: hidden; background: var(--pbg); }
 .p-cover img { width: 100%; transform: scale(var(--pc, 1.15)); transform-origin: 50% 0; will-change: transform; }
+.p-cover--still img { transform: scale(1.005); } /* cover with logos near its edges: no scroll zoom, so nothing is cut */
 .p-about { background: var(--paper); color: var(--ink); padding: clamp(70px, 9vw, 140px) var(--pad); }
 .p-about h2 { font-family: var(--display); text-transform: uppercase; font-variation-settings: "wdth" 66, "wght" 800; font-size: clamp(48px, 8vw, 150px); line-height: .86; margin-bottom: clamp(40px, 6vw, 80px); }
 .p-about__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 4vw, 70px); }
